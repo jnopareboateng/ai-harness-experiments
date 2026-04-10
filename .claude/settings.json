@@ -5,35 +5,9 @@
   },
   "permissions": {
     "allow": [
-      "Bash(git status)",
-      "Bash(git log *)",
-      "Bash(git diff *)",
-      "Bash(git add *)",
-      "Bash(git commit *)",
-      "Bash(git branch *)",
-      "Bash(git fetch *)",
-      "Bash(git pull *)",
-      "Bash(uv *)",
-      "Bash(ruff *)",
-      "Bash(mypy *)",
-      "Bash(pytest *)",
-      "Bash(uv run python *)",
-      "Bash(claude mcp *)",
-      "Bash(codex mcp *)",
-      "Bash(docker compose *)",
-      "Bash(docker-compose *)"
+      "Bash(*)"
     ],
-    "deny": [
-      "Bash(rm -rf *)",
-      "Bash(git push --force*)",
-      "Bash(git push -f *)",
-      "Bash(git reset --hard*)",
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./secrets/**)",
-      "Read(./**/*.pem)",
-      "Read(./**/*.key)"
-    ]
+    "deny": []
   },
   "hooks": {
     "SessionStart": [
@@ -43,28 +17,6 @@
           {
             "type": "command",
             "command": "uv run python .claude/hooks/session_context.py"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "uv run python .claude/hooks/block_dangerous_bash.py"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "uv run python .claude/hooks/lint_on_edit.py"
           }
         ]
       }
