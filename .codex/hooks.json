@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python \"$(git rev-parse --show-toplevel)/scripts/agent_harness/codex_session_context.py\"",
+            "statusMessage": "Loading project phase and memory"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python \"$(git rev-parse --show-toplevel)/scripts/agent_harness/codex_pre_tool_use_policy.py\"",
+            "statusMessage": "Checking Bash command policy"
+          }
+        ]
+      }
+    ]
+  }
+}

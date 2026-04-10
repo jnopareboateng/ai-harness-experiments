@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+uv run python scripts/agent_harness/check_memory_freshness.py --mode pre-commit
+# uv run python scripts/agent_harness/check_commit_hygiene.py --mode pre-commit

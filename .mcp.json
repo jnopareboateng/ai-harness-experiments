@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "scripts/agent_harness/run_npx_mcp.py",
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "postgres": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "scripts/agent_harness/run_npx_mcp.py",
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${DATABASE_URL}"
+      ]
+    },
+    "github": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "scripts/agent_harness/run_npx_mcp.py",
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    }
+  }
+}

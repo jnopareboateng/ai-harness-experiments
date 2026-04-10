@@ -1,0 +1,13 @@
+# Project-scoped Codex configuration.
+# Codex reads trusted project config from .codex/config.toml.
+
+[features]
+codex_hooks = true
+
+
+[mcp_servers.context7]
+command = "uv"
+args = ["run", "python", "scripts/agent_harness/run_npx_mcp.py", "-y", "@upstash/context7-mcp"]
+startup_timeout_sec = 20
+tool_timeout_sec = 90
+enabled = true
