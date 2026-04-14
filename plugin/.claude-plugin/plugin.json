@@ -1,0 +1,9 @@
+{
+  "name": "harness-exp",
+  "description": "Agent harness for long-horizon pair programming with Claude Code and Codex. Installs session preload, commit guardrails, memory freshness enforcement, and MCP server wiring into any repo.",
+  "version": "1.0.0",
+  "author": {
+    "name": "MinoHealth AI Labs",
+    "email": "joshua@minohealth.org"
+  }
+}
